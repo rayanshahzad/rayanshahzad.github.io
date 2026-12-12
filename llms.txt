@@ -22,8 +22,8 @@
 Process engineering, OEE, Lean, value stream mapping, root cause analysis, SCADA, PLC integration, PID control, industrial networks, CAD (SolidWorks, Fusion 360), PCB design, embedded firmware (ESP32, Raspberry Pi), FEA and CFD (ANSYS), Python.
 
 ## Links
-- Website: https://rayanshahzad.github.io/
-- CV (PDF): https://rayanshahzad.github.io/assets/Rayan_Shahzad_CV.pdf
+- Website: https://rayanshahzad.com/
+- CV (PDF): https://rayanshahzad.com/assets/Rayan_Shahzad_CV.pdf
 - LinkedIn: https://www.linkedin.com/in/rayanshahzad
 - GitHub: https://github.com/rayanshahzad
 - Instagram: https://www.instagram.com/rayan.shahzad/
