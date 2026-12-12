@@ -4,7 +4,7 @@
 
 ## Experience
 - Cofounder and CTO, Elexint (KAUST affiliated hardware venture, Dec 2025 to present): eight channel gravimetric fragrance dispenser with custom PCB and closed loop firmware.
-- Technical Fellow, Innox Academy, Shenzhen (Jul to Oct 2026): 10 working prototypes and 4 custom PCBs of AI enabled consumer hardware, across multiple IoT projects that improve operational performance for companies in China.
+- Technical Fellow, Innox Academy, Shenzhen (Jul to Oct 2026): 100+ builds and 10+ custom PCBs of AI enabled consumer hardware, across multiple IoT projects that improve operational performance for companies in China.
 - Assistant Cell Manager, British American Tobacco Pakistan (Dec 2023 to Jul 2025): Project Process Lead on the first touchless production pilot (80% fewer manual touches); led a team of 40+ at over 85% OEE; estimated £3M in cost savings.
 - Management Trainee Officer, Ingredion (Oct to Dec 2023): cut downtime by up to 30% across 20+ plant sections.
 - Supply Chain Engineering Intern, Nestlé (Jun to Aug 2022).
