@@ -272,6 +272,44 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   .steps{border-right:0;padding-right:0}
   .step .when{float:none;display:block;margin-top:6px}
 }
+/* ask about me */
+.ask{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--card);font:600 .92rem/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 10px 30px rgba(27,29,58,.28);transition:transform .25s var(--ease),opacity .2s}
+.ask:hover{transform:translateY(-2px)}
+.ask:focus-visible,.askx:focus-visible,.askchip:focus-visible,.askf button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ask-open .ask,body:has(.detail.show) .ask{opacity:0;pointer-events:none}
+.askp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(27,29,58,.28);overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);transform-origin:bottom right;transition:opacity .2s,transform .22s var(--ease)}
+.askp.on{opacity:1;transform:none}
+.askp[hidden]{display:none}
+.askh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 12px 18px;background:var(--ink);color:var(--card)}
+.askh strong{display:block;font-size:1rem}
+.askh small{display:block;margin-top:2px;font-size:.76rem;opacity:.75}
+.askx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.askx:hover{background:rgba(255,255,255,.12)}
+.askp>*{flex:none}
+.askp>.askm{flex:1 1 auto;min-height:0;position:relative;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.askb{max-width:88%;padding:10px 14px;border-radius:16px;font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
+.askb.bot{align-self:flex-start;background:var(--paper);border-bottom-left-radius:6px}
+.askb.me{align-self:flex-end;background:var(--ink);color:var(--card);border-bottom-right-radius:6px}
+.askb a{color:inherit;font-weight:600;text-underline-offset:3px}
+.askb.typing{display:flex;gap:4px;padding:14px}
+.askb.typing span{width:6px;height:6px;border-radius:50%;background:var(--ink-soft);animation:askdot 1s infinite}
+.askb.typing span:nth-child(2){animation-delay:.15s}.askb.typing span:nth-child(3){animation-delay:.3s}
+@keyframes askdot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.askc{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.askc:empty{display:none}
+.askchip{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 .82rem/1.2 inherit;font-family:inherit;cursor:pointer;text-align:left}
+.askchip:hover{background:var(--paper)}
+.askf{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.askf input{flex:1;min-width:0;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:inherit;font-size:16px}
+.askf input:focus{outline:2px solid var(--ink);outline-offset:1px}
+.askf button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;cursor:pointer}
+@media (max-width:600px){
+  .ask{padding:0 16px;font-size:.88rem}
+  .askp{left:8px;right:8px;bottom:8px;width:auto;height:min(82dvh,640px);border-radius:20px}
+  footer{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){.ask,.askp{transition:none}.askb.typing span{animation:none}}
+
 @media (max-width:900px){
   .btn,.fam{min-height:44px}
   .pills a{display:inline-flex;align-items:center;min-height:44px}
@@ -554,7 +592,7 @@ html,body{overflow-x:clip}
           <ul>
             <li>Automation lead<small>Touchless production pilot at BAT</small></li>
             <li>Operations leader<small>Team of 40+ at over 85% OEE</small></li>
-            <li>Hardware builder<small>100+ builds, 10+ custom PCBs</small></li>
+            <li>Hardware builder<small>15 prototypes, 20+ custom PCBs</small></li>
             <li>Startup CTO<small>Elexint, built at KAUST</small></li>
             <li>Published novelist<small>The Tangerine Dusk</small></li>
           </ul>
@@ -586,9 +624,9 @@ html,body{overflow-x:clip}
   <p class="lede">Plant results first, then hardware. Every figure is one I can explain in detail.</p>
   <div class="nums">
     <div class="num"><small class="src">BAT</small><b><span class="cnt" data-to="80">80</span><i>%</i></b><div><strong>Fewer manual touches</strong><p>In BAT Pakistan's first touchless production pilot, where I was Project Process Lead.</p></div></div>
-    <div class="num"><small class="src">BAT</small><b>£<span class="cnt" data-to="3">3</span>M</b><div><strong>Estimated cost savings</strong><p>From KPI, OEE and value stream work at the Jhelum factory.</p></div></div>
+    <div class="num"><small class="src">BAT</small><b>£<span class="cnt" data-to="2.44" data-dec="2">2.44</span>M</b><div><strong>Cost benefit</strong><p>From a value stream mapping pilot across 4 production areas at the Jhelum factory.</p></div></div>
     <div class="num"><small class="src">Ingredion</small><b><span class="cnt" data-to="30">30</span><i>%</i></b><div><strong>Less downtime</strong><p>After streamlining permit flow across 20+ plant sections.</p></div></div>
-    <div class="num"><small class="src">Innox Academy</small><b><span class="cnt" data-to="100">100</span><i>+</i></b><div><strong>Builds</strong><p>With 10+ custom PCBs as a Technical Fellow in Shenzhen.</p></div></div>
+    <div class="num"><small class="src">Innox Academy</small><b><span class="cnt" data-to="15">15</span></b><div><strong>Working prototypes</strong><p>And 20+ custom PCBs as a Technical Fellow in Shenzhen.</p></div></div>
     <div class="num"><small class="src">Elexint</small><b><span class="cnt" data-to="130">130</span><i>+</i></b><div><strong>Pilot users</strong><p>Tried the Elexint dispenser at workshops. 200 dispense cycles logged.</p></div></div>
     <div class="num"><small class="src">KAUST</small><b><span class="cnt" data-to="1">1</span><i>st</i></b><div><strong>Flagship IBPC winner</strong><p>Won KAUST's flagship International Business Plan Competition in 2026.</p></div></div>
   </div>
@@ -651,12 +689,12 @@ html,body{overflow-x:clip}
       <div class="inner">
         <div>
           <p class="eyebrow">Consumer hardware · Innox Academy, Shenzhen</p>
-          <h3>100+ builds in Shenzhen</h3>
+          <h3>15 prototypes in Shenzhen</h3>
           <p>Technical Fellow on multiple IoT projects built to improve operational performance for companies in China. I took AI enabled hardware from breadboard to PCB to enclosure with design and manufacturing partners in Shenzhen.</p>
           <ul>
             <li>On device mood inference that personalizes product output in real time</li>
             <li>Full stack per device: firmware, Flask servers, web and mobile apps</li>
-            <li>Raspberry Pi 5 and ESP32 builds taken to 10+ custom PCBs</li>
+            <li>Raspberry Pi 5 and ESP32 builds taken to 20+ custom PCBs</li>
             <li>Enclosures designed for manufacture in SolidWorks</li>
           </ul>
         </div>
@@ -731,9 +769,9 @@ html,body{overflow-x:clip}
   <p class="lede">Newest first, from Shenzhen back to my first internship. Scroll to follow the path.</p>
   <div class="path">
     <div class="steps" id="steps">
-      <div class="step" data-year="2026"><span class="org logo dark" aria-hidden="true">IX<img src="assets/logos/innox.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Jul to Oct 2026</span><small>Experience</small><h3>Technical Fellow, Innox Academy</h3><p>Shenzhen · Rapid prototyping and mechatronics: 100+ builds and 10+ custom PCBs.</p></div>
+      <div class="step" data-year="2026"><span class="org logo dark" aria-hidden="true">IX<img src="assets/logos/innox.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Jul to Sep 2026</span><small>Experience</small><h3>Technical Fellow, Innox Academy</h3><p>Shenzhen · Rapid prototyping and mechatronics: 15 prototypes and 20+ custom PCBs.</p></div>
       <div class="step" data-year="2025"><span class="org logo" aria-hidden="true">EL<img src="assets/logos/elexint.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Dec 2025 to now</span><small>Founder</small><h3>Cofounder and CTO, Elexint</h3><p>KAUST affiliated hardware venture · PCB design, firmware and every machine build.</p></div>
-      <div class="step" data-year="2023"><span class="org logo" aria-hidden="true">BAT<img src="assets/logos/bat.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Dec 2023 to Jul 2025</span><small>Experience</small><h3>Assistant Cell Manager, BAT</h3><p>Primary manufacturing, Jhelum · Project Process Lead on the touchless pilot. Held OEE above 85% with a team of 40+ and delivered an estimated £3M in savings.</p></div>
+      <div class="step" data-year="2023"><span class="org logo" aria-hidden="true">BAT<img src="assets/logos/bat.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Dec 2023 to Jul 2025</span><small>Experience</small><h3>Process Lead and IWS Loss Elimination Pillar Lead, BAT</h3><p>Primary manufacturing, Jhelum · Project Process Lead on the touchless pilot. Held OEE above 85% with a team of 40+ and delivered £2.44M in cost benefit through value stream mapping.</p></div>
       <div class="step" data-year="2023"><span class="org logo" aria-hidden="true">IN<img src="assets/logos/ingredion.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Oct to Dec 2023</span><small>Experience</small><h3>Management Trainee Officer, Ingredion</h3><p>Rafhan Maize Products, Faisalabad · Streamlined permit flow across 20+ plant sections, cutting downtime by up to 30%.</p></div>
       <div class="step" data-year="2023"><span class="org logo" aria-hidden="true">BAT<img src="assets/logos/bat.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Jul to Aug 2023</span><small>Internship</small><h3>Operations Engineer, BAT</h3><p>Three sales projects on recovery discrepancies, reverse route planning and premium brands.</p></div>
       <div class="step" data-year="2022"><span class="org logo" aria-hidden="true">N<img src="assets/logos/nestle.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Jun to Aug 2022</span><small>Internship</small><h3>Supply Chain Engineering Intern, Nestlé</h3><p>Lahore · Automated vendor notifications for ledgers and invoices. One of 0.5% accepted from 17,000 applicants.</p></div>
@@ -750,7 +788,7 @@ html,body{overflow-x:clip}
   <h2>Where I <em>studied.</em></h2>
   <p class="lede">Mechanical engineering at UET Lahore, then innovation and entrepreneurship at KAUST.</p>
   <div class="edu">
-      <div class="step" data-year="2025"><span class="org logo" aria-hidden="true">K<img src="assets/logos/kaust.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Aug 2025 to Dec 2026</span><small>Education</small><h3>MSc Technology, Innovation and Entrepreneurship</h3><p>King Abdullah University of Science and Technology (KAUST) · CGPA 3.92 / 4.00 · Full fellowship</p></div>
+      <div class="step" data-year="2025"><span class="org logo" aria-hidden="true">K<img src="assets/logos/kaust.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">Sep 2025 to Dec 2026</span><small>Education</small><h3>MSc Technology, Innovation and Entrepreneurship</h3><p>King Abdullah University of Science and Technology (KAUST) · CGPA 3.92 / 4.00 · Full fellowship</p></div>
       <div class="step" data-year="2019"><span class="org logo" aria-hidden="true">UET<img src="assets/logos/uet.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="when">2019 to 2023</span><small>Education</small><h3>BSc Hons Mechanical Engineering</h3><p>University of Engineering and Technology, Lahore · CGPA 3.78 / 4.00 · Dean's Honor Roll</p></div>
   </div>
 </div></section>
@@ -822,12 +860,12 @@ const SKILLS = [
   ["Ip","Industrial Networks",1,"EtherNet/IP, Device Level Ring, HART instruments and E300 relays."],
   ["Fs","Functional Specs",1,"I/O and alarm lists, cause and effect matrix, FDS, FAT and SAT."],
   ["Cd","CAD",2,"SolidWorks, Fusion 360 and Rhino for turbines, frames and enclosures."],
-  ["Pc","PCB Design",2,"10+ custom PCBs, including the Elexint carrier board, Rev A and Rev B."],
+  ["Pc","PCB Design",2,"20+ custom PCBs, including the Elexint carrier board, Rev A and Rev B."],
   ["Em","Embedded Firmware",2,"ESP32 and Raspberry Pi 5 in C/C++ and MicroPython; closed loop dosing."],
   ["Sn","Sensors",2,"Load cells on HX711, RFID, Hall sensors, BME280 and camera modules."],
   ["Fe","FEA and CFD",2,"ANSYS for turbine blade deflection and refrigerant flow."],
   ["Ft","Fluid and Thermal",2,"Peristaltic dosing, a hydro turbine and a vapor compression cycle."],
-  ["Rp","Rapid Prototyping",2,"100+ builds as a Technical Fellow: 3D printing, machining and assembly."],
+  ["Rp","Rapid Prototyping",2,"15 prototypes as a Technical Fellow: 3D printing, machining and assembly."],
   ["Py","Python",3,"Firmware tools, data logging, pipelines and analysis."],
   ["Fl","Flask",3,"Touch interfaces and device servers on Raspberry Pi."],
   ["Ml","MATLAB",3,"Analysis for fluid and thermal experiments."],
@@ -996,11 +1034,11 @@ $("#copy").addEventListener("click",async e=>{
   function countUp() {
     if (counted) return; counted = true;
     $$(".cnt").forEach((el, i) => {
-      const to = +el.dataset.to, t0 = performance.now() + i * 90, dur = 1700;
+      const to = +el.dataset.to, dec = +(el.dataset.dec || 0), t0 = performance.now() + i * 90, dur = 1700;
       const step = (now) => {
         const p = clamp((now - t0) / dur, 0, 1);
         const e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-        el.textContent = Math.round(to * e).toLocaleString("en-US");
+        el.textContent = dec ? (to * e).toFixed(dec) : Math.round(to * e).toLocaleString("en-US");
         if (p < 1) requestAnimationFrame(step);
       };
       el.textContent = "0"; requestAnimationFrame(step);
@@ -1215,6 +1253,143 @@ $("#copy").addEventListener("click",async e=>{
   window.__fxReady = true;
 })();
 </script>
+<button class="ask" id="askBtn" type="button" aria-haspopup="dialog" aria-controls="askPanel" aria-expanded="false" data-goatcounter-click="chat-open"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span>Ask about me</span></button>
+<div class="askp" id="askPanel" role="dialog" aria-labelledby="askTitle" hidden>
+  <div class="askh"><div><strong id="askTitle">Ask about Rayan</strong><small>Answers from his CV and project notes</small></div><button class="askx" id="askClose" type="button" aria-label="Close chat">&times;</button></div>
+  <div class="askm" id="askLog" aria-live="polite"></div>
+  <div class="askc" id="askChips"></div>
+  <form class="askf" id="askForm"><input id="askIn" type="text" autocomplete="off" maxlength="200" placeholder="Ask about his work, projects or skills" aria-label="Your question"><button type="submit" aria-label="Send question"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const btn = $("askBtn"), panel = $("askPanel"), log = $("askLog"), chips = $("askChips"), form = $("askForm"), input = $("askIn");
+  if (!btn) return;
+  let kb = null, loading = null, started = false;
+  const fine = matchMedia("(pointer:fine)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STOP = new Set("a an the is are was were be been am do does did doing he his him himself rayan rayans what whats which who whom whose how when why can could would should will tell me about please any some of in on at for to with and or from by as it its this that these those there their they them you your i im my we our us has have had much many more most give show explain describe know let talk info information something anything say said get got like just also really very kind sort type".split(" "));
+  const SYN = { british: "bat", tobacco: "bat", nestl: "nestle", cgpa: "gpa", masters: "msc", master: "msc", bachelors: "bsc", bachelor: "bsc", resume: "cv", plcs: "plc", pcbs: "pcb", startups: "startup" };
+  const stem = (w) => {
+    if (w.length > 4) {
+      if (w.endsWith("ies")) w = w.slice(0, -3) + "y";
+      else if (w.endsWith("ing") && w.length > 5) w = w.slice(0, -3);
+      else if (w.endsWith("ed") && w.length > 5) w = w.slice(0, -2);
+      else if (w.endsWith("s") && !w.endsWith("ss")) w = w.slice(0, -1);
+      if (w.endsWith("er") && w.length > 6) w = w.slice(0, -2);
+      if (w.endsWith("e") && w.length > 5) w = w.slice(0, -1);
+    }
+    return w;
+  };
+  const FILL = new Set(["experience", "work", "worked", "project", "projects", "detail", "details", "background", "role", "roles", "job", "anything", "stuff", "thing", "things", "everything"].map((w) => stem(w)));
+  const toks = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9.%+£]+/g, " ").replace(/(\d)([a-z])/g, "$1 $2").replace(/(^|\s)\.+|\.+(\s|$)/g, " ").trim().split(/\s+/).filter(Boolean)
+    .map((w) => stem(SYN[w] || w)).map((w) => SYN[w] || w);
+  function prep(data) {
+    const N = data.entries.length, df = {};
+    data.byId = {};
+    data.entries.forEach((e) => {
+      data.byId[e.id] = e;
+      e.ph = e.keys.map((k) => toks(k)).filter((t) => t.length > 1).map((t) => " " + t.join(" ") + " ");
+      e.bag = new Set([...e.keys, e.label].flatMap((k) => toks(k)).filter((t) => !STOP.has(t)));
+      e.bag.forEach((t) => (df[t] = (df[t] || 0) + 1));
+    });
+    data.idf = (t) => Math.log(1 + N / (df[t] || N));
+    return data;
+  }
+  function rank(q) {
+    const qt = toks(q), qs = " " + qt.join(" ") + " ", uniq = [...new Set(qt.filter((t) => !STOP.has(t)))];
+    return kb.entries.map((e) => {
+      let s = 0, ph = false, hit = 0;
+      e.ph.forEach((p) => { if (qs.includes(p)) { s += 1 + p.trim().split(" ").length; ph = true; } });
+      uniq.forEach((t) => { if (e.bag.has(t)) { s += kb.idf(t); if (!FILL.has(t)) hit++; } });
+      const need = uniq.filter((t) => !FILL.has(t)).length;
+      if (!ph && need && hit / need < 0.5) s = 0;
+      if (uniq.length === 0 && qt.length && e.keys.some((k) => toks(k).join(" ") === qt.join(" "))) s += 3;
+      return { e, s };
+    }).sort((a, b) => b.s - a.s);
+  }
+  const track = (path) => { try { window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title: path, event: true }); } catch (_) {} };
+  function bubble(cls, html, isText) {
+    const d = document.createElement("div");
+    d.className = "askb " + cls;
+    if (isText) d.textContent = html; else d.innerHTML = html;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function setChips(ids) {
+    chips.replaceChildren();
+    [...new Set(ids)].filter((id) => kb.byId[id]).slice(0, 4).forEach((id) => {
+      const c = document.createElement("button");
+      c.type = "button"; c.className = "askchip"; c.textContent = kb.byId[id].label;
+      c.addEventListener("click", () => ask(kb.byId[id].label, id));
+      chips.appendChild(c);
+    });
+  }
+  function answer(text, forcedId) {
+    let e = forcedId ? kb.byId[forcedId] : null, alt = [];
+    if (!e) {
+      const r = rank(text);
+      if (r[0].s >= 1.2) {
+        e = r[0].e;
+        if (r[1] && r[1].s >= r[0].s * 0.8) alt.push(r[1].e.id);
+      }
+    }
+    const typing = bubble("bot typing", "<span></span><span></span><span></span>");
+    setTimeout(() => {
+      typing.remove();
+      let d;
+      if (e) { d = bubble("bot", e.a); setChips([...alt, ...e.more]); track("chat-topic-" + e.id); }
+      else { d = bubble("bot", kb.fallback); setChips(kb.starters); track("chat-miss"); }
+      const q = d.previousElementSibling || d;
+      log.scrollTop = q.offsetTop - 12;
+    }, reduce ? 0 : 380);
+  }
+  function ask(text, forcedId) {
+    text = text.trim();
+    if (!text) return;
+    bubble("me", text, true);
+    chips.replaceChildren();
+    answer(text, forcedId);
+  }
+  function load() {
+    if (kb) return Promise.resolve(kb);
+    return loading || (loading = fetch("assets/faq.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => (kb = prep(d))));
+  }
+  function open() {
+    panel.hidden = false; btn.setAttribute("aria-expanded", "true"); document.body.classList.add("ask-open");
+    requestAnimationFrame(() => panel.classList.add("on"));
+    if (fine) setTimeout(() => input.focus(), 60);
+    if (started) return;
+    started = true;
+    load().then(() => {
+      bubble("bot", "Hi! I can answer questions about Rayan's work, projects, skills and education. Pick a topic or type a question.");
+      setChips(kb.starters);
+    }).catch(() => {
+      bubble("bot", 'Sorry, the answers could not load. Please try again later, or use the <a href="#contact">Contact section</a>.');
+      started = false;
+    });
+  }
+  function close() {
+    panel.classList.remove("on"); btn.setAttribute("aria-expanded", "false"); document.body.classList.remove("ask-open");
+    setTimeout(() => { if (!panel.classList.contains("on")) panel.hidden = true; }, reduce ? 0 : 220);
+    btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener("click", () => (panel.hidden ? open() : close()));
+  btn.addEventListener("pointerenter", () => { load().catch(() => {}); }, { once: true });
+  $("askClose").addEventListener("click", close);
+  panel.addEventListener("keydown", (ev) => { if (ev.key === "Escape") close(); });
+  log.addEventListener("click", (ev) => { const a = ev.target.closest("a[href^='#']"); if (a) close(); });
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const v = input.value; input.value = "";
+    if (!kb) { load().then(() => ask(v)).catch(() => {}); return; }
+    ask(v);
+  });
+})();
+</script>
+
 <script data-goatcounter="https://rayanshahzad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
