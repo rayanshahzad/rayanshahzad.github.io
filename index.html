@@ -291,6 +291,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .askb.bot{align-self:flex-start;background:var(--paper);border-bottom-left-radius:6px}
 .askb.me{align-self:flex-end;background:var(--ink);color:var(--card);border-bottom-right-radius:6px}
 .askb a{color:inherit;font-weight:600;text-underline-offset:3px}
+.askb .askcta{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--card);text-decoration:none}
+.askb .askcta:hover{opacity:.9}
 .askb.typing{display:flex;gap:4px;padding:14px}
 .askb.typing span{width:6px;height:6px;border-radius:50%;background:var(--ink-soft);animation:askdot 1s infinite}
 .askb.typing span:nth-child(2){animation-delay:.15s}.askb.typing span:nth-child(3){animation-delay:.3s}
@@ -1268,7 +1270,7 @@ $("#copy").addEventListener("click",async e=>{
   let kb = null, loading = null, started = false;
   const fine = matchMedia("(pointer:fine)").matches;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const STOP = new Set("a an the is are was were be been am do does did doing he his him himself rayan rayans what whats which who whom whose how when why can could would should will tell me about please any some of in on at for to with and or from by as it its this that these those there their they them you your i im my we our us has have had much many more most give show explain describe know let talk info information something anything say said get got like just also really very kind sort type".split(" "));
+  const STOP = new Set("s t d ll re ve m where whether a an the is are was were be been am do does did doing he his him himself rayan rayans what whats which who whom whose how when why can could would should will tell me about please any some of in on at for to with and or from by as it its this that these those there their they them you your i im my we our us has have had much many more most give show explain describe know let talk info information something anything say said get got like just also really very kind sort type".split(" "));
   const SYN = { british: "bat", tobacco: "bat", nestl: "nestle", cgpa: "gpa", masters: "msc", master: "msc", bachelors: "bsc", bachelor: "bsc", resume: "cv", plcs: "plc", pcbs: "pcb", startups: "startup" };
   const stem = (w) => {
     if (w.length > 4) {
@@ -1304,7 +1306,7 @@ $("#copy").addEventListener("click",async e=>{
       e.ph.forEach((p) => { if (qs.includes(p)) { s += 1 + p.trim().split(" ").length; ph = true; } });
       uniq.forEach((t) => { if (e.bag.has(t)) { s += kb.idf(t); if (!FILL.has(t)) hit++; } });
       const need = uniq.filter((t) => !FILL.has(t)).length;
-      if (!ph && need && hit / need < 0.5) s = 0;
+      if (!ph && need && (need >= 2 ? hit / need <= 0.5 : hit < 1)) s = 0;
       if (uniq.length === 0 && qt.length && e.keys.some((k) => toks(k).join(" ") === qt.join(" "))) s += 3;
       return { e, s };
     }).sort((a, b) => b.s - a.s);
